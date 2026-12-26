@@ -1,0 +1,53 @@
+services:
+  mock-upstream:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - uvicorn
+      - demo.mock_mcp_and_oauth:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "9000"
+    ports:
+      - "9000:9000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  mcp-auth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      mock-upstream:
+        condition: service_healthy
+    ports:
+      - "8085:8085"
+    environment:
+      MCP_UPSTREAM_URL: http://mock-upstream:9000/mcp
+      OAUTH_REVOKE_URL: http://mock-upstream:9000/oauth/revoke
+      MCP_AUTH_DB_PATH: /data/mcp_auth.db
+    volumes:
+      - mcp_auth_data:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8085/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  mcp_auth_data:

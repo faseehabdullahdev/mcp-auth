@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="mcp-auth logo">
+  <defs>
+    <linearGradient id="shield-grad" x1="18" y1="12" x2="110" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AEBFF" />
+      <stop offset="100%" stop-color="#2B7FFF" />
+    </linearGradient>
+    <linearGradient id="shield-fill" x1="24" y1="16" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AEBFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#2B7FFF" stop-opacity="0.24" />
+    </linearGradient>
+    <linearGradient id="key-grad" x1="40" y1="40" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AEBFF" />
+      <stop offset="100%" stop-color="#2B7FFF" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer geometric shield -->
+  <path
+    d="M64 10L108 26V59C108 86.2 89.2 108.4 64 118C38.8 108.4 20 86.2 20 59V26L64 10Z"
+    fill="#0B1220"
+    stroke="url(#shield-grad)"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner shield facet -->
+  <path
+    d="M64 19L99 32V59C99 81.4 84 99.6 64 108.2C44 99.6 29 81.4 29 59V32L64 19Z"
+    fill="url(#shield-fill)"
+    stroke="#2B7FFF"
+    stroke-opacity="0.45"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Geometric key mark -->
+  <circle
+    cx="64"
+    cy="49"
+    r="13"
+    stroke="url(#key-grad)"
+    stroke-width="5"
+  />
+  <circle cx="64" cy="49" r="4.5" fill="#1AEBFF" />
+  <path
+    d="M64 62V91"
+    stroke="url(#key-grad)"
+    stroke-width="5.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M64 76H77M64 86H73"
+    stroke="#1AEBFF"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+</svg>

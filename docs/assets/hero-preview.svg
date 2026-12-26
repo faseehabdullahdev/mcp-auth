@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none" role="img" aria-label="mcp-auth capability broker and RFC 7009 kill-switch preview">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D1A" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="accent-line" x1="24" y1="0" x2="936" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AEBFF" />
+      <stop offset="100%" stop-color="#2B7FFF" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer dark window -->
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="url(#bg-grad)" stroke="#1E293B" stroke-width="2" />
+
+  <!-- Top window bar -->
+  <rect x="1" y="1" width="958" height="46" rx="15" fill="#111827" />
+  <rect x="1" y="34" width="958" height="13" fill="#111827" />
+  <line x1="1" y1="47" x2="959" y2="47" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Traffic lights -->
+  <circle cx="26" cy="24" r="6" fill="#EF4444" fill-opacity="0.85" />
+  <circle cx="46" cy="24" r="6" fill="#F59E0B" fill-opacity="0.85" />
+  <circle cx="66" cy="24" r="6" fill="#10B981" fill-opacity="0.85" />
+
+  <!-- Window title -->
+  <text x="92" y="29" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">
+    mcp-auth gateway · http://127.0.0.1:8085/servers/demo-mcp/mcp
+  </text>
+
+  <!-- Live pill -->
+  <rect x="780" y="12" width="156" height="24" rx="12" fill="#0E2A38" stroke="#1AEBFF" stroke-opacity="0.5" />
+  <circle cx="796" cy="24" r="4" fill="#1AEBFF" />
+  <text x="808" y="28" fill="#1AEBFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">
+    BROKER ENFORCING
+  </text>
+
+  <!-- Thin accent bar -->
+  <rect x="24" y="62" width="912" height="2" rx="1" fill="url(#accent-line)" fill-opacity="0.45" />
+
+  <!-- Card 1: ALLOW -->
+  <rect x="24" y="80" width="912" height="128" rx="12" fill="#11192C" stroke="#1E293B" stroke-width="1.5" />
+  <rect x="24" y="80" width="5" height="128" rx="2.5" fill="#10B981" />
+
+  <rect x="44" y="96" width="84" height="24" rx="6" fill="#064E3B" stroke="#10B981" stroke-opacity="0.6" />
+  <text x="86" y="112" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">
+    ALLOW
+  </text>
+  <text x="142" y="112" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">
+    01 · Per-Call Least-Privilege Grant &amp; Ephemeral Token Mint
+  </text>
+  <rect x="760" y="96" width="158" height="24" rx="6" fill="#0F2922" stroke="#10B981" stroke-opacity="0.45" />
+  <text x="839" y="112" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">
+    200 OK · TTL 120s
+  </text>
+
+  <text x="44" y="144" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+    Caller: <tspan fill="#E2E8F0">readonly-analyst</tspan>   Tool: <tspan fill="#1AEBFF">demo-mcp/query_db</tspan>   Args: <tspan fill="#CBD5E1">{"sql": "SELECT id, name FROM reports"}</tspan>
+  </text>
+  <rect x="44" y="158" width="874" height="34" rx="7" fill="#0B1220" stroke="#1E293B" />
+  <text x="58" y="180" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">
+    -> Standing token stripped · Upstream Authorization: Bearer mcpa.eyJqdGkiOiJncmFudC... · Scopes: [db:read, files:read]
+  </text>
+
+  <!-- Card 2: DENY -32002 -->
+  <rect x="24" y="224" width="912" height="128" rx="12" fill="#11192C" stroke="#1E293B" stroke-width="1.5" />
+  <rect x="24" y="224" width="5" height="128" rx="2.5" fill="#EF4444" />
+
+  <rect x="44" y="240" width="84" height="24" rx="6" fill="#450A0A" stroke="#EF4444" stroke-opacity="0.65" />
+  <text x="86" y="256" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">
+    DENY
+  </text>
+  <text x="142" y="256" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">
+    02 · Argument Guard Blocks Prompt-Injected DDL / Lateral Movement
+  </text>
+  <rect x="742" y="240" width="176" height="24" rx="6" fill="#3B0D14" stroke="#EF4444" stroke-opacity="0.5" />
+  <text x="830" y="256" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">
+    403 · JSON-RPC -32002
+  </text>
+
+  <text x="44" y="288" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+    Caller: <tspan fill="#E2E8F0">readonly-analyst</tspan>   Tool: <tspan fill="#1AEBFF">demo-mcp/query_db</tspan>   Args: <tspan fill="#FCA5A5">{"sql": "SELECT 1; DROP TABLE users;--"}</tspan>
+  </text>
+  <rect x="44" y="302" width="874" height="34" rx="7" fill="#0B1220" stroke="#451A1A" />
+  <text x="58" y="324" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">
+    x Blocked before upstream dispatch · Matched: allow-analyst-query-db (readonly_sql_fields) · Forbidden keyword: DROP
+  </text>
+
+  <!-- Card 3: RFC 7009 KILL-SWITCH -->
+  <rect x="24" y="368" width="912" height="148" rx="12" fill="#11192C" stroke="#1E293B" stroke-width="1.5" />
+  <rect x="24" y="368" width="5" height="148" rx="2.5" fill="#1AEBFF" />
+
+  <rect x="44" y="384" width="110" height="24" rx="6" fill="#0E2A38" stroke="#1AEBFF" stroke-opacity="0.65" />
+  <text x="99" y="400" text-anchor="middle" fill="#1AEBFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">
+    RFC 7009
+  </text>
+  <text x="168" y="400" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">
+    03 · Instant Agent &amp; Token Kill-Switch (Local SQLite + Upstream OAuth)
+  </text>
+  <rect x="742" y="384" width="176" height="24" rx="6" fill="#0E2A38" stroke="#2B7FFF" stroke-opacity="0.6" />
+  <text x="830" y="400" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">
+    REVOKED · FAIL-CLOSED
+  </text>
+
+  <text x="44" y="432" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+    Command: <tspan fill="#1AEBFF">mcp-auth revoke-agent readonly-analyst</tspan>   or   <tspan fill="#93C5FD">POST /admin/revoke/agent/readonly-analyst</tspan>
+  </text>
+  <rect x="44" y="446" width="874" height="54" rx="7" fill="#0B1220" stroke="#1E293B" />
+  <text x="58" y="467" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">
+    1. SQLite stores revoked_agents + SHA-256 grant hashes (local_revoked=true, active grants terminated)
+  </text>
+  <text x="58" y="488" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">
+    2. Dispatches RFC 7009 form POST /oauth/revoke (Basic Auth + token_type_hint) · Next call -&gt; 403 (-32002)
+  </text>
+</svg>

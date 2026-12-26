@@ -1,0 +1,113 @@
+version: "1"
+db_path: "${MCP_AUTH_DB_PATH:-mcp_auth.db}"
+signing_secret: "${MCP_AUTH_SIGNING_SECRET:-dev-ephemeral-signing-secret-change-in-prod}"
+admin_api_key: "${MCP_AUTH_ADMIN_API_KEY:-}"
+
+allowed_origins:
+  - "http://localhost:8085"
+  - "http://127.0.0.1:8085"
+  - "http://localhost:3000"
+
+revocation:
+  fail_open_on_upstream_error: true
+  endpoints:
+    - name: demo-oauth
+      url: "${OAUTH_REVOKE_URL:-http://127.0.0.1:9000/oauth/revoke}"
+      client_id: "${OAUTH_CLIENT_ID:-mcp-auth-broker}"
+      client_secret: "${OAUTH_CLIENT_SECRET:-demo-oauth-secret}"
+      timeout_seconds: 5.0
+      max_retries: 2
+
+servers:
+  demo-mcp:
+    upstream_url: "${MCP_UPSTREAM_URL:-http://127.0.0.1:9000/mcp}"
+    description: "Demo MCP server protected by mcp-auth capability broker"
+    timeout_seconds: 30.0
+    passthrough_methods:
+      - "server/discover"
+      - "initialize"
+      - "notifications/initialized"
+      - "tools/list"
+
+credentials:
+  readonly-query:
+    scopes:
+      - "db:read"
+      - "files:read"
+    ttl_seconds: 120
+    token_type: "Bearer"
+  repo-reader:
+    scopes:
+      - "repo:read"
+      - "files:read"
+    ttl_seconds: 180
+    token_type: "Bearer"
+
+agents:
+  readonly-analyst:
+    bearer_token: "${MCP_ANALYST_TOKEN:-demo-analyst-token}"
+    allowed_servers:
+      - "demo-mcp"
+    description: "Read-only analytics agent permitted to query SELECT statements and read docs/reports"
+    enabled: true
+  ci-bot:
+    bearer_token: "${MCP_CI_BOT_TOKEN:-demo-ci-bot-token}"
+    allowed_servers:
+      - "demo-mcp"
+    description: "CI automation agent permitted to list acme/ repos and read docs/reports"
+    enabled: true
+
+rules:
+  - id: deny-drop-table
+    effect: deny
+    agent_id: "*"
+    server_id: "demo-mcp"
+    tool_name: "drop_table"
+
+  - id: deny-exec-shell
+    effect: deny
+    agent_id: "*"
+    server_id: "demo-mcp"
+    tool_name: "exec_shell"
+
+  - id: allow-analyst-query-db
+    effect: allow
+    agent_id: "readonly-analyst"
+    server_id: "demo-mcp"
+    tool_name: "query_db"
+    credential_profile: "readonly-query"
+    constraints:
+      readonly_sql_fields:
+        - "sql"
+
+  - id: allow-analyst-read-file
+    effect: allow
+    agent_id: "readonly-analyst"
+    server_id: "demo-mcp"
+    tool_name: "read_file"
+    credential_profile: "readonly-query"
+    constraints:
+      allowed_path_prefixes:
+        - "/workspace/docs/"
+        - "/workspace/reports/"
+
+  - id: allow-ci-list-repo
+    effect: allow
+    agent_id: "ci-bot"
+    server_id: "demo-mcp"
+    tool_name: "list_repo"
+    credential_profile: "repo-reader"
+    constraints:
+      allowed_repo_prefixes:
+        - "acme/"
+
+  - id: allow-ci-read-file
+    effect: allow
+    agent_id: "ci-bot"
+    server_id: "demo-mcp"
+    tool_name: "read_file"
+    credential_profile: "repo-reader"
+    constraints:
+      allowed_path_prefixes:
+        - "/workspace/docs/"
+        - "/workspace/reports/"
